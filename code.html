@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fazliddin Graphic Shop — Online Do'kon</title>
+  <style>
+    :root {
+      --bg: #0f1219;
+      --surface: #171c28;
+      --surface-2: #1f2636;
+      --primary: #6c5ce7;
+      --primary-hover: #5a4ad1;
+      --accent: #00cec9;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+      --success: #10b981;
+      --border: #2a3347;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      background: rgba(23, 28, 40, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #062020;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .admin-pill {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.22), rgba(0, 206, 201, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .card-preview {
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .category-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 18, 25, 0.78);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .lock-banner {
+      font-size: 0.82rem;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand" onclick="setView('shop')">
+        <span class="brand-badge">GD</span>
+        <span>Fazliddin Graphic Shop</span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="setView('shop')">Do'kon</button>
+        <button id="adminNavBtn" class="btn-outline hidden" onclick="setView('admin')">
+          👑 Admin Panel
+        </button>
+        <button class="btn-outline" onclick="openModal('cartModal')">
+          🛒 Savat <span id="cartCount" class="badge">0</span>
+        </button>
+        <div id="guestActions">
+          <button class="btn-primary" onclick="openAuthModal('login')">Kirish</button>
+          <button class="btn-outline" onclick="openAuthModal('register')">Ro'yxatdan o'tish</button>
+        </div>
+        <div id="userActions" class="hidden" style="display:flex; align-items:center; gap:8px;">
+          <button class="btn-accent" onclick="openModal('profileModal')">
+            👤 <span id="navUserName"></span>
+            <span id="navAdminBadge" class="admin-pill hidden">ADMIN</span>
+          </button>
+          <button class="btn-danger" onclick="logout()">Chiqish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="shopView">
+      <div class="hero">
+        <div>
+          <h1>Logolar, Vizitkalar va Brend Dizaynlari</h1>
+          <p>
+            Har kim o'z profiliga kirib mahsulotlarni ko'rishi va buyurtma berishi mumkin.
+            Barcha ma'lumotlar umumiy baza bilan sinxronlanadi.
+          </p>
+        </div>
+        <button class="btn-primary" onclick="openAuthModal('login')">Profilga kirish</button>
+      </div>
+
+      <div class="sync-bar">
+        <span id="syncStatus">🔄 Baza ulanmoqda...</span>
+        <button class="btn-outline" onclick="manualRefresh()">↻ Yangilash</button>
+      </div>
+
+      <div class="filters">
+        <button class="btn-outline filter-btn active" data-cat="all" onclick="filterCategory('all', this)">Barchasi</button>
+        <button class="btn-outline filter-btn" data-cat="Logo" onclick="filterCategory('Logo', this)">Logolar</button>
+        <button class="btn-outline filter-btn" data-cat="Vizitka" onclick="filterCategory('Vizitka', this)">Vizitkalar</button>
+        <button class="btn-outline filter-btn" data-cat="Brending" onclick="filterCategory('Brending', this)">Brending</button>
+      </div>
+
+      <div id="productsGrid" class="grid"></div>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>👑 Admin Boshqaruv Paneli</h2>
+            <p style="color:var(--muted); font-size:0.9rem;">Yangi mahsulot qo'shing, o'chiring va buyurtmalarni boshqaring.</p>
+          </div>
+          <button class="btn-outline" onclick="setView('shop')">← Do'konga qaytish</button>
+        </div>
+
+        <form id="addProductForm" onsubmit="addProduct(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Mahsulot nomi</label>
+              <input type="text" id="prodName" placeholder="Masalan: Modern Logo" required />
+            </div>
+            <div class="form-group">
+              <label>Kategoriya</label>
+              <select id="prodCat">
+                <option value="Logo">Logo</option>
+                <option value="Vizitka">Vizitka</option>
+                <option value="Brending">Brending</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Narxi (so'm)</label>
+              <input type="number" id="prodPrice" placeholder="150000" min="1000" required />
+            </div>
+            <div class="form-group">
+              <label>Preview fon rangi</label>
+              <input type="color" id="prodColor" value="#6c5ce7" style="height:40px; padding:4px;" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tavsif</label>
+            <textarea id="prodDesc" rows="2" placeholder="Formatlar: AI, EPS, PNG, SVG..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">+ Dizayn qo'shish</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:14px;">Mavjud mahsulotlar</h3>
+        <div id="adminProductsList"></div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:14px;">Barcha buyurtmalar</h3>
+        <div id="adminOrdersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>Profilga kirish / Yaratish</h3>
+        <button class="btn-outline" onclick="closeModal('authModal')">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button id="loginTabBtn" class="btn tab-btn active" onclick="switchAuthTab('login')">Kirish</button>
+        <button id="registerTabBtn" class="btn tab-btn" onclick="switchAuthTab('register')">Ro'yxatdan o'tish</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div id="adminLockNotice" class="lock-banner hidden">
+          🔒 Admin kirishi bir martalik ishlatilgan va endi <b>butunlay yopilgan</b>. Hech kim admin bo'lib kira olmaydi.
+        </div>
+        <div class="form-group">
+          <label>Ism</label>
+          <input type="text" id="loginName" placeholder="Ismingizni kiriting" required />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Kirish</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Ism (Profil nomi)</label>
+          <input type="text" id="regName" placeholder="Masalan: Jasur" required />
+        </div>
+        <div class="form-group">
+          <label>Email yoki Telefon</label>
+          <input type="text" id="regContact" placeholder="jasur@mail.com yoki +99890..." required />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="regPassword" placeholder="Kamida 4 belgi" minlength="4" required />
+        </div>
+        <button type="submit" class="btn-accent" style="width:100%;">Profil yaratish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>👤 Mening Profilim</h3>
+        <button class="btn-outline" onclick="closeModal('profileModal')">✕</button>
+      </div>
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-top">
+        <h3>🛒 Savat</h3>
+        <button class="btn-outline" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div id="cartSummary" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // --- QOIDALAR ---
+    // 1. Admin faqat "fazliddin" + "1111" bilan 1 MARTA kira oladi.
+    // 2. Bir marta admin bo'lib kirilgach, `adminUsed = true` bo'ladi va KEYIN HECH KIM ADMIN BO'LIB KIRA OLMAYDI!
+    const ADMIN_NAME = "fazliddin";
+    const ADMIN_PASS = "1111";
+
+    // Umumiy bulutli baza uchun kalit (bir xil do'kon bazasi barcha qurilmalar uchun)
+    const STORE_KEY = "fazliddin_graphic_shop_v1_shared_db";
+    const CLOUD_API = "https://keyvalue.immanuel.co/api/KeyVal";
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p1",
+        name: "Apex Minimal Logo",
+        category: "Logo",
+        price: 180000,
+        color: "#6c5ce7",
+        desc: "Zamonaviy startap va IT kompaniyalar uchun vektor logotip (AI, SVG, PNG)."
+      },
+      {
+        id: "p2",
+        name: "Gold Matte Vizitka",
+        category: "Vizitka",
+        price: 95000,
+        color: "#d97706",
+        desc: "Ikki tomonlama premium vizitka maketi, bosmaxonaga tayyor CMYK formatda."
+      },
+      {
+        id: "p3",
+        name: "Nordic Coffee Brending",
+        category: "Brending",
+        price: 420000,
+        color: "#059669",
+        desc: "Kafe va qahvaxonalar uchun logo, vizitka, stiker va menyu uslubi to'plami."
+      },
+      {
+        id: "p4",
+        name: "Neon Cyber Vizitka",
+        category: "Vizitka",
+        price: 110000,
+        color: "#0891b2",
+        desc: "Dizayner, fotograf va ijodkorlar uchun zamonaviy vizitka dizayni."
+      }
+    ];
+
+    let state = {
+      products: DEFAULT_PRODUCTS,
+      users: [],
+      orders: [],
+      adminUsed: false, // Bir marta admin kirsa true bo'ladi va qaytadan admin kirishi umuman yopiladi
+      cart: JSON.parse(localStorage.getItem("gd_local_cart")) || [],
+      currentUser: JSON.parse(localStorage.getItem("gd_local_user")) || null,
+      activeCategory: "all"
+    };
+
+    function saveLocalSession() {
+      localStorage.setItem("gd_local_cart", JSON.stringify(state.cart));
+      localStorage.setItem("gd_local_user", JSON.stringify(state.currentUser));
+      localStorage.setItem("gd_local_db_backup", JSON.stringify({
+        products: state.products,
+        users: state.users,
+        orders: state.orders,
+        adminUsed: state.adminUsed
+      }));
+    }
+
+    async function loadSharedDB() {
+      const statusEl = document.getElementById("syncStatus");
+      try {
+        const res = await fetch(`${CLOUD_API}/GetValue/${STORE_KEY}`, { cache: "no-store" });
+        if (res.ok) {
+          const text = await res.text();
+          if (text && text !== "null" && text !== '""') {
+            const parsed = JSON.parse(text);
+            if (parsed && typeof parsed === "object") {
+              state.products = Array.isArray(parsed.products) ? parsed.products : DEFAULT_PRODUCTS;
+              state.users = Array.isArray(parsed.users) ? parsed.users : [];
+              state.orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+              state.adminUsed = Boolean(parsed.adminUsed);
+              saveLocalSession();
+              if (statusEl) statusEl.textContent = "🟢 Umumiy baza ulangan (barcha qurilmalarda bir xil)";
+              updateUI();
+              return;
+            }
+          }
+        }
+        // Agar bazada hali yozuv bo'lmasa, boshlang'ich bazani yaratamiz
+        const backup = JSON.parse(localStorage.getItem("gd_local_db_backup"));
+        if (backup) {
+          state.products = backup.products || DEFAULT_PRODUCTS;
+          state.users = backup.users || [];
+          state.orders = backup.orders || [];
+          state.adminUsed = Boolean(backup.adminUsed);
+        }
+        await saveSharedDB();
+        if (statusEl) statusEl.textContent = "🟢 Umumiy baza tayyor";
+      } catch (err) {
+        const backup = JSON.parse(localStorage.getItem("gd_local_db_backup"));
+        if (backup) {
+          state.products = backup.products || DEFAULT_PRODUCTS;
+          state.users = backup.users || [];
+          state.orders = backup.orders || [];
+          state.adminUsed = Boolean(backup.adminUsed);
+        }
+        if (statusEl) statusEl.textContent = "🟡 Lokal zaxira rejimida ishlayapti (internetni tekshiring)";
+      }
+      updateUI();
+    }
+
+    async function saveSharedDB() {
+      saveLocalSession();
+      const payload = {
+        products: state.products,
+        users: state.users,
+        orders: state.orders,
+        adminUsed: state.adminUsed
+      };
+      try {
+        await fetch(`${CLOUD_API}/UpdateValue/${STORE_KEY}/${encodeURIComponent(JSON.stringify(payload))}`, {
+          method: "POST"
+        });
+      } catch (e) {
+        // Lokal zaxira saqlangan
+      }
+    }
+
+    async function manualRefresh() {
+      await loadSharedDB();
+      showToast("Ma'lumotlar yangilandi!");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function formatPrice(num) {
+      return Number(num).toLocaleString("uz-UZ") + " so'm";
+    }
+
+    function isAdminUser(user) {
+      return Boolean(
+        user &&
+        typeof user.name === "string" &&
+        user.name.trim().toLowerCase() === ADMIN_NAME &&
+        user.role === "admin"
+      );
+    }
+
+    // --- AUTH ---
+    function openAuthModal(tab = "login") {
+      switchAuthTab(tab);
+      document.getElementById("adminLockNotice").classList.toggle("hidden", !state.adminUsed);
+      openModal("authModal");
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("loginTabBtn").classList.toggle("active", isLogin);
+      document.getElementById("registerTabBtn").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      await loadSharedDB();
+
+      const rawName = document.getElementById("loginName").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      if (!rawName) return;
+
+      // Admin bo'lib kirishga urinish
+      if (rawName.toLowerCase() === ADMIN_NAME) {
+        // Agar admin allaqachon 1 marta ishlatilgan bo'lsa — HECH KIM ADMIN BO'LIB KIRA OLMAYDI!
+        if (state.adminUsed) {
+          showToast("Admin kirishi bir martalik ishlatilgan va abadiy yopilgan! Hech kim admin bo'lib kira olmaydi.");
+          return;
+        }
+
+        if (password === ADMIN_PASS) {
+          state.adminUsed = true; // Endi boshqa hech qachon admin bo'lib kirib bo'lmaydi!
+          state.currentUser = {
+            name: "Fazliddin",
+            contact: "Admin (1 martalik kirish)",
+            role: "admin"
+          };
+          await saveSharedDB();
+          updateUI();
+          closeModal("authModal");
+          setView("admin");
+          showToast("Admin sifatida kirdingiz! Endi admin kirishi boshqalar uchun yopildi.");
+          return;
+        } else {
+          showToast("Admin paroli noto'g'ri!");
+          return;
+        }
+      }
+
+      // Oddiy foydalanuvchi profili
+      const existing = state.users.find(
+        u => u.name.toLowerCase() === rawName.toLowerCase()
+      );
+
+      if (existing) {
+        if (existing.password !== password) {
+          showToast("Parol noto'g'ri!");
+          return;
+        }
+        state.currentUser = {
+          name: existing.name,
+          contact: existing.contact,
+          role: "user"
+        };
+      } else {
+        const newUser = {
+          name: rawName,
+          contact: "Kiritilmagan",
+          password,
+          role: "user"
+        };
+        state.users.push(newUser);
+        state.currentUser = {
+          name: newUser.name,
+          contact: newUser.contact,
+          role: "user"
+        };
+      }
+
+      await saveSharedDB();
+      updateUI();
+      closeModal("authModal");
+      showToast(`Xush kelibsiz, ${state.currentUser.name}!`);
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      await loadSharedDB();
+
+      const name = document.getElementById("regName").value.trim();
+      const contact = document.getElementById("regContact").value.trim();
+      const password = document.getElementById("regPassword").value;
+      if (!name || password.length < 4) return;
+
+      if (name.toLowerCase() === ADMIN_NAME) {
+        showToast("Bu ism band. Boshqa ism bilan profil yarating.");
+        return;
+      }
+
+      const exists = state.users.some(u => u.name.toLowerCase() === name.toLowerCase());
+      if (exists) {
+        showToast("Bu ism bilan profil allaqachon bor. 'Kirish'ni bosing.");
+        return;
+      }
+
+      const newUser = { name, contact, password, role: "user" };
+      state.users.push(newUser);
+      state.currentUser = { name: newUser.name, contact: newUser.contact, role: "user" };
+
+      await saveSharedDB();
+      updateUI();
+      closeModal("authModal");
+      e.target.reset();
+      showToast(`Profil yaratildi! Xush kelibsiz, ${name}.`);
+    }
+
+    function logout() {
+      state.currentUser = null;
+      saveLocalSession();
+      setView("shop");
+      updateUI();
+      showToast("Profilidan chiqdingiz.");
+    }
+
+    // --- VIEWS & MODALS ---
+    function setView(view) {
+      if (view === "admin" && !isAdminUser(state.currentUser)) {
+        showToast("Sizda admin huquqi yo'q!");
+        view = "shop";
+      }
+      document.getElementById("shopView").classList.toggle("hidden", view !== "shop");
+      document.getElementById("adminView").classList.toggle("hidden", view !== "admin");
+      if (view === "admin") renderAdminLists();
+    }
+
+    function openModal(id) {
+      if (id === "profileModal") renderProfile();
+      if (id === "cartModal") renderCart();
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // --- PRODUCTS & CART ---
+    function filterCategory(cat, btn) {
+      state.activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = state.activeCategory === "all"
+        ? state.products
+        : state.products.filter(p => p.category === state.activeCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">Bu kategoriyada hozircha dizayn yo'q.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="card-preview" style="background: linear-gradient(135deg, ${p.color}, #111827);">
+            <span class="category-tag">${p.category}</span>
+            <span>${p.name}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-footer">
+              <span class="price">${formatPrice(p.price)}</span>
+              <button class="btn-primary" onclick="addToCart('${p.id}')">+ Savatga</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      const item = state.cart.find(i => i.productId === productId);
+      if (item) item.qty += 1;
+      else state.cart.push({ productId, qty: 1 });
+      saveLocalSession();
+      updateCartBadge();
+      showToast(`"${prod.name}" savatga qo'shildi`);
+    }
+
+    function updateCartBadge() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const summary = document.getElementById("cartSummary");
+
+      if (!state.cart.length) {
+        container.innerHTML = `<p style="color:var(--muted);">Savat bo'sh.</p>`;
+        summary.innerHTML = "";
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = state.cart.map(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        if (!prod) return "";
+        const sub = prod.price * item.qty;
+        total += sub;
+        return `
+          <div class="list-item">
+            <div>
+              <b>${prod.name}</b>
+              <div style="font-size:0.85rem; color:var(--muted);">${formatPrice(prod.price)} × ${item.qty} = ${formatPrice(sub)}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-outline" onclick="changeQty('${prod.id}', -1)">-</button>
+              <button class="btn-outline" onclick="changeQty('${prod.id}', 1)">+</button>
+              <button class="btn-danger" onclick="removeFromCart('${prod.id}')">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      summary.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <b>Jami:</b>
+          <span class="price" style="font-size:1.2rem;">${formatPrice(total)}</span>
+        </div>
+        <button class="btn-accent" style="width:100%;" onclick="checkout(${total})">Buyurtma berish</button>
+      `;
+    }
+
+    function changeQty(productId, delta) {
+      const item = state.cart.find(i => i.productId === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.productId !== productId);
+      saveLocalSession();
+      updateCartBadge();
+      renderCart();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(i => i.productId !== productId);
+      saveLocalSession();
+      updateCartBadge();
+      renderCart();
+    }
+
+    async function checkout(total) {
+      if (!state.currentUser) {
+        closeModal("cartModal");
+        openAuthModal("login");
+        showToast("Buyurtma berish uchun avval profilingizga kiring!");
+        return;
+      }
+
+      await loadSharedDB();
+
+      const orderItems = state.cart.map(item => {
+        const prod = state.products.find(p => p.id === item.productId);
+        return {
+          name: prod ? prod.name : "Dizayn",
+          qty: item.qty,
+          price: prod ? prod.price : 0
+        };
+      });
+
+      state.orders.unshift({
+        id: "ORD-" + Math.floor(100000 + Math.random() * 900000),
+        customer: state.currentUser.name,
+        items: orderItems,
+        total,
+        date: new Date().toLocaleString("uz-UZ")
+      });
+
+      state.cart = [];
+      await saveSharedDB();
+      updateCartBadge();
+      renderCart();
+      closeModal("cartModal");
+      showToast("Buyurtmangiz umumiy bazaga saqlandi!");
+    }
+
+    // --- PROFILE ---
+    function renderProfile() {
+      const el = document.getElementById("profileContent");
+      if (!state.currentUser) {
+        el.innerHTML = `<p style="color:var(--muted);">Siz tizimga kirmagansiz.</p>`;
+        return;
+      }
+
+      const myOrders = state.orders.filter(o => o.customer === state.currentUser.name);
+      const adminFlag = isAdminUser(state.currentUser);
+
+      el.innerHTML = `
+        <div class="list-item">
+          <div>
+            <div style="font-size:1.1rem; font-weight:700;">
+              ${state.currentUser.name}
+              ${adminFlag ? '<span class="admin-pill">ADMIN</span>' : '<span class="badge">Foydalanuvchi</span>'}
+            </div>
+            <div style="color:var(--muted); font-size:0.88rem;">Aloqa: ${state.currentUser.contact}</div>
+          </div>
+        </div>
+        <h4 style="margin:16px 0 10px;">Buyurtmalarim (${myOrders.length})</h4>
+        ${
+          myOrders.length
+            ? myOrders.map(o => `
+                <div class="list-item">
+                  <div>
+                    <b>#${o.id}</b> — <span style="color:var(--muted); font-size:0.85rem;">${o.date}</span>
+                    <div style="font-size:0.88rem;">${o.items.map(i => `${i.name} (${i.qty} ta)`).join(", ")}</div>
+                  </div>
+                  <span class="price">${formatPrice(o.total)}</span>
+                </div>
+              `).join("")
+            : `<p style="color:var(--muted); font-size:0.9rem;">Buyurtmalar yo'q.</p>`
+        }
+      `;
+    }
+
+    // --- ADMIN ACTIONS ---
+    async function addProduct(e) {
+      e.preventDefault();
+      if (!isAdminUser(state.currentUser)) {
+        showToast("Faqat admin qo'sha oladi!");
+        return;
+      }
+
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCat").value;
+      const price = Number(document.getElementById("prodPrice").value);
+      const color = document.getElementById("prodColor").value;
+      const desc = document.getElementById("prodDesc").value.trim();
+
+      state.products.unshift({
+        id: "p_" + Date.now(),
+        name,
+        category,
+        price,
+        color,
+        desc
+      });
+
+      await saveSharedDB();
+      e.target.reset();
+      renderProducts();
+      renderAdminLists();
+      showToast("Mahsulot umumiy bazaga qo'shildi!");
+    }
+
+    async function deleteProduct(id) {
+      if (!isAdminUser(state.currentUser)) return;
+      state.products = state.products.filter(p => p.id !== id);
+      await saveSharedDB();
+      renderProducts();
+      renderAdminLists();
+      showToast("Mahsulot o'chirildi.");
+    }
+
+    function renderAdminLists() {
+      if (!isAdminUser(state.currentUser)) return;
+
+      document.getElementById("adminProductsList").innerHTML = state.products.map(p => `
+        <div class="list-item">
+          <div>
+            <b>${p.name}</b> <span class="badge">${p.category}</span>
+            <div style="color:var(--muted); font-size:0.85rem;">${formatPrice(p.price)}</div>
+          </div>
+          <button class="btn-danger" onclick="deleteProduct('${p.id}')">O'chirish</button>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">Mahsulotlar yo'q.</p>`;
+
+      document.getElementById("adminOrdersList").innerHTML = state.orders.map(o => `
+        <div class="list-item">
+          <div>
+            <b>#${o.id}</b> — Mijoz: <b>${o.customer}</b>
+            <div style="font-size:0.85rem; color:var(--muted);">${o.items.map(i => `${i.name} ×${i.qty}`).join(", ")} | ${o.date}</div>
+          </div>
+          <span class="price">${formatPrice(o.total)}</span>
+        </div>
+      `).join("") || `<p style="color:var(--muted);">Buyurtmalar yo'q.</p>`;
+    }
+
+    function updateUI() {
+      const loggedIn = Boolean(state.currentUser);
+      const admin = isAdminUser(state.currentUser);
+
+      if (loggedIn && state.currentUser.role === "admin" && !admin) {
+        state.currentUser.role = "user";
+        saveLocalSession();
+      }
+
+      document.getElementById("guestActions").classList.toggle("hidden", loggedIn);
+      document.getElementById("userActions").classList.toggle("hidden", !loggedIn);
+      document.getElementById("adminNavBtn").classList.toggle("hidden", !admin);
+      document.getElementById("navAdminBadge").classList.toggle("hidden", !admin);
+
+      if (loggedIn) {
+        document.getElementById("navUserName").textContent = state.currentUser.name;
+      }
+
+      updateCartBadge();
+      renderProducts();
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    updateUI();
+    loadSharedDB();
+  </script>
+</body>
+</html>
